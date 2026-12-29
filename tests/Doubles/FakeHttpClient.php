@@ -27,7 +27,8 @@ final class FakeHttpClient implements HttpClientInterface
     public function __construct(
         private readonly array $responses = [],
         private readonly array $failing = [],
-    ) {}
+    ) {
+    }
 
     public function get(string $url): string
     {

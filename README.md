@@ -1,4 +1,11 @@
-# Maintenance Notifier
+# BVP Maintenance Notifier
+
+[![test](https://github.com/boatracevibeproject/maintenance-notifier/actions/workflows/test.yml/badge.svg)](https://github.com/boatracevibeproject/maintenance-notifier/actions/workflows/test.yml)
+[![lint](https://github.com/boatracevibeproject/maintenance-notifier/actions/workflows/lint.yml/badge.svg)](https://github.com/boatracevibeproject/maintenance-notifier/actions/workflows/lint.yml)
+[![audit](https://github.com/boatracevibeproject/maintenance-notifier/actions/workflows/audit.yml/badge.svg)](https://github.com/boatracevibeproject/maintenance-notifier/actions/workflows/audit.yml)
+[![watch](https://github.com/boatracevibeproject/maintenance-notifier/actions/workflows/watch.yml/badge.svg)](https://github.com/boatracevibeproject/maintenance-notifier/actions/workflows/watch.yml)
+[![keepalive](https://github.com/boatracevibeproject/maintenance-notifier/actions/workflows/keepalive.yml/badge.svg)](https://github.com/boatracevibeproject/maintenance-notifier/actions/workflows/keepalive.yml)
+[![dependabot-updates](https://github.com/boatracevibeproject/maintenance-notifier/actions/workflows/dependabot/dependabot-updates/badge.svg)](https://github.com/boatracevibeproject/maintenance-notifier/actions/workflows/dependabot/dependabot-updates)
 
 boatrace.jp の[ニュース一覧](https://www.boatrace.jp/owpc/pc/site/news/)を 1 時間おきに見て、**メンテナンス系の記事が新しく出たら Discord に流す**。GitHub Actions で完結し、サーバもデータベースも要らない。
 
@@ -86,3 +93,7 @@ composer test
 - **カテゴリではなく見出しの語で判定している。** 「重要なお知らせ」のような語を含まない見出しで告知されたら取りこぼす
 - 一覧は 1 ページ 20 件。1 時間おきに見るので溢れることはないが、`Watch` を長期間止めていた場合は取りこぼす
 - 古い記事は削除されて「不正なURLへのリクエストです。」の案内ページに差し替わる（**HTTP 200 で返る**）。本文が取れないだけで通知自体は出る
+
+## 📄 License
+
+BVP Maintenance Notifier は [MIT license](LICENSE) の元で公開されています。

@@ -34,7 +34,8 @@ final class Watcher
         private readonly Closure $log,
         /** Discord の webhook レート制限（5 req / 2 秒程度）に当てないための送信間隔。 */
         private readonly int $sendIntervalSeconds = 1,
-    ) {}
+    ) {
+    }
 
     /**
      * @param bool $bootstrap true なら通知せず「通知済み」として記録だけする（初回導入用）
@@ -47,11 +48,11 @@ final class Watcher
 
         ($this->log)(sprintf('一覧から %d 件を読みました。', count($items)));
 
-        $matched = array_values(array_filter($items, fn (NewsItem $item): bool => $this->filter->matches($item)));
+        $matched = array_values(array_filter($items, fn(NewsItem $item): bool => $this->filter->matches($item)));
 
         ($this->log)(sprintf('うちメンテナンス系は %d 件です。', count($matched)));
 
-        $targets = array_values(array_filter($matched, fn (NewsItem $item): bool => ! $this->store->has($item->url)));
+        $targets = array_values(array_filter($matched, fn(NewsItem $item): bool => ! $this->store->has($item->url)));
 
         if ($targets === []) {
             ($this->log)('新しく通知するものはありません。');

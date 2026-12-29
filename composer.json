@@ -1,6 +1,6 @@
 {
     "name": "bvp/maintenance-notifier",
-    "description": "boatrace.jp のニュース一覧からメンテナンス情報を拾って Discord へ通知する",
+    "description": "BVP Maintenance Notifier：boatrace.jp のメンテナンス情報を Discord へ通知 | Notifies Discord of boatrace.jp maintenance announcements",
     "license": "MIT",
     "type": "project",
     "keywords": [
@@ -15,6 +15,10 @@
             "email": "bvp@shimomo.net"
         }
     ],
+    "support": {
+        "issues": "https://github.com/boatracevibeproject/maintenance-notifier/issues",
+        "source": "https://github.com/boatracevibeproject/maintenance-notifier"
+    },
     "require": {
         "php": "^8.3",
         "ext-curl": "*",
@@ -24,6 +28,8 @@
         "ext-mbstring": "*"
     },
     "require-dev": {
+        "ergebnis/composer-normalize": "^2.52",
+        "laravel/pint": "^1.30",
         "phpunit/phpunit": "^12.0 || ^13.0"
     },
     "autoload": {
@@ -37,12 +43,22 @@
         }
     },
     "config": {
+        "allow-plugins": {
+            "ergebnis/composer-normalize": true
+        },
         "platform": {
             "php": "8.3.0"
         },
         "sort-packages": true
     },
     "scripts": {
+        "lint": [
+            "@php vendor/bin/pint --test"
+        ],
+        "lint:fix": [
+            "@php vendor/bin/pint"
+        ],
         "test": "phpunit"
-    }
+    },
+    "$schema": "https://getcomposer.org/schema.json"
 }

@@ -137,7 +137,8 @@ final class WatcherTest extends TestCase
             store: $store,
             notifier: new DiscordNotifier($http, self::WEBHOOK_URL),
             newsUrl: self::NEWS_URL,
-            log: static function (string $message): void {},
+            log: static function (string $message): void {
+            },
             sendIntervalSeconds: 0,
         );
     }

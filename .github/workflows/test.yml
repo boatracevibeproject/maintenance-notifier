@@ -2,27 +2,30 @@ name: Test
 
 on:
   push:
-    branches: [main]
+    branches:
+      - main
   pull_request:
+  workflow_dispatch:
 
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+permissions:
+  contents: read
 
 jobs:
   test:
-    name: テスト
+    name: PHPUnit on PHP 8.3 (Ubuntu 24.04)
     runs-on: ubuntu-24.04
-
     steps:
-      - uses: actions/checkout@v5
-
-      - uses: shivammathur/setup-php@v2
+      - name: Setup PHP 8.3
+        uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a
         with:
           php-version: '8.3'
           extensions: curl, dom, mbstring
-          coverage: none
 
-      - uses: ramsey/composer-install@v3
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
 
-      - run: composer test
+      - name: Install dependencies
+        run: composer install --prefer-dist --no-interaction --no-progress
+
+      - name: Run PHPUnit
+        run: composer test

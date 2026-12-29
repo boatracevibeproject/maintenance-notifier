@@ -23,6 +23,8 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          gh workflow enable audit.yml --repo $GITHUB_REPOSITORY
           gh workflow enable keepalive.yml --repo $GITHUB_REPOSITORY
+          gh workflow enable lint.yml --repo $GITHUB_REPOSITORY
           gh workflow enable test.yml --repo $GITHUB_REPOSITORY
           gh workflow enable watch.yml --repo $GITHUB_REPOSITORY

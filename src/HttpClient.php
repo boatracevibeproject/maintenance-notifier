@@ -24,7 +24,8 @@ final class HttpClient implements HttpClientInterface
         private readonly int $timeoutSeconds = 20,
         private readonly int $retries = 2,
         private readonly int $retryWaitSeconds = 3,
-    ) {}
+    ) {
+    }
 
     /**
      * @throws RuntimeException 全リトライを使い切っても 2xx が返らなかったとき

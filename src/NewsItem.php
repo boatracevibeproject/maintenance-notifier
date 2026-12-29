@@ -26,7 +26,8 @@ final readonly class NewsItem
         public string $title,
         public string $publishedOn = '',
         public array $labels = [],
-    ) {}
+    ) {
+    }
 
     /**
      * boatrace.jp 自身の記事ページか（＝本文を取りに行けるか）。

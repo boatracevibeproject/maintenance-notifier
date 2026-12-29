@@ -61,8 +61,8 @@ final class MaintenanceFilterTest extends TestCase
         $items = (new \BVP\MaintenanceNotifier\NewsListParser())->parse(Fixture::get('news-list-with-maintenance.html'));
 
         $matched = array_map(
-            static fn (NewsItem $item): string => $item->title,
-            array_values(array_filter($items, static fn (NewsItem $item): bool => $filter->matches($item))),
+            static fn(NewsItem $item): string => $item->title,
+            array_values(array_filter($items, static fn(NewsItem $item): bool => $filter->matches($item))),
         );
 
         $this->assertSame([
@@ -78,6 +78,6 @@ final class MaintenanceFilterTest extends TestCase
         $filter = new MaintenanceFilter();
         $items = (new \BVP\MaintenanceNotifier\NewsListParser())->parse(Fixture::get('news-list.html'));
 
-        $this->assertSame([], array_values(array_filter($items, static fn (NewsItem $item): bool => $filter->matches($item))));
+        $this->assertSame([], array_values(array_filter($items, static fn(NewsItem $item): bool => $filter->matches($item))));
     }
 }

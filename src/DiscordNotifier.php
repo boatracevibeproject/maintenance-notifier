@@ -25,7 +25,8 @@ final class DiscordNotifier
         private readonly HttpClientInterface $http,
         private readonly string $webhookUrl,
         private readonly string $mention = '',
-    ) {}
+    ) {
+    }
 
     /**
      * @param string|null $body 記事本文。取れなければ null（見出しとリンクだけで送る）

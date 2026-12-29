@@ -81,11 +81,11 @@ final class Html
         $html = preg_replace('#</(p|div|li|tr|h\d)>#i', "\n", $html) ?? $html;
 
         $lines = array_map(
-            static fn (string $line): string => self::collapse($line),
+            static fn(string $line): string => self::collapse($line),
             explode("\n", html_entity_decode(strip_tags($html), ENT_QUOTES | ENT_HTML5, 'UTF-8')),
         );
 
-        return trim(implode("\n", array_filter($lines, static fn (string $line): bool => $line !== '')));
+        return trim(implode("\n", array_filter($lines, static fn(string $line): bool => $line !== '')));
     }
 
     private static function collapse(string $text): string

@@ -7,7 +7,7 @@
 [![keepalive](https://github.com/boatracevibeproject/maintenance-notifier/actions/workflows/keepalive.yml/badge.svg)](https://github.com/boatracevibeproject/maintenance-notifier/actions/workflows/keepalive.yml)
 [![dependabot-updates](https://github.com/boatracevibeproject/maintenance-notifier/actions/workflows/dependabot/dependabot-updates/badge.svg)](https://github.com/boatracevibeproject/maintenance-notifier/actions/workflows/dependabot/dependabot-updates)
 
-boatrace.jp の[ニュース一覧](https://www.boatrace.jp/owpc/pc/site/news/)を 1 時間おきに見て、**メンテナンス系の記事が新しく出たら Discord に流す**。GitHub Actions で完結し、サーバもデータベースも要らない。
+boatrace.jp の[ニュース一覧](https://www.boatrace.jp/owpc/pc/site/news/)を 1 時間おきに見て、**メンテナンス系の記事が新しく出たら Discord に流す**。GitHub Actions で完結し、サーバーもデータベースも要らない。
 
 ## なぜ要るか
 
@@ -24,7 +24,7 @@ boatrace.jp のメンテナンスは**数ヶ月おきの計画メンテナンス
 
 > メンテナンス / メンテ / 保守 / 停止 / 休止 / 中断 / 障害 / システムエラー / 復旧 / ご利用いただけません ほか
 
-「障害者」「レース中断」のような誤爆は除外リストで落とす。語の増減は [MaintenanceFilter](src/MaintenanceFilter.php) の 2 つの定数だけで済む。
+「障害者」「レース中断」のような誤検知は除外リストで落とす。語の増減は [MaintenanceFilter](src/MaintenanceFilter.php) の 2 つの定数だけで済む。
 
 実際に出た見出しの例:
 
@@ -46,7 +46,7 @@ cron の配置を判断したいのはまさにこの時間帯なので、boatra
 
 **「見た記事」ではなく「通知した記事」だけを持つ。** フィルタは決定的なので素通りしたニュースを覚える必要がなく、結果としてファイルは年に数行しか増えない。git のログがそのまま「いつ何を鳴らしたか」の履歴になる。
 
-`actions/cache` を使わないのは、7 日触られないと evict されるため。**メンテ記事は数ヶ月に 1 本なので、キャッシュだと必ず消えた後に来る**——同じ記事で再通知することになる。
+`actions/cache` を使わないのは、7 日間アクセスが無いと削除されるため。**メンテ記事は数ヶ月に 1 本なので、キャッシュだと必ず消えた後に来る**——同じ記事で再通知することになる。
 
 ⚠️ 順序は**送ってから記録する**。逆にすると送信失敗が永久に取り返せない。この順序なら最悪でも二重通知で済む（通知は成功したが push が失敗した場合、次の回に同じ記事をもう一度鳴らす）。
 
@@ -96,4 +96,4 @@ composer test
 
 ## 📄 License
 
-BVP Maintenance Notifier は [MIT license](LICENSE) の元で公開されています。
+BVP Maintenance Notifier は [MIT license](LICENSE) の下で公開されています。
